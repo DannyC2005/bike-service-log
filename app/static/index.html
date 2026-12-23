@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bike service log</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" type="module"></script>
+</head>
+<body>
+<header>
+  <div class="width">
+    <div class="bar">
+      <strong>Bike service log</strong>
+      <div class="actions">
+        <button class="on-dark" id="open-part">Add a part</button>
+        <button class="light" id="open-upload">Upload rides</button>
+      </div>
+    </div>
+    <h1 id="headline">Loading…</h1>
+    <p id="summary"></p>
+    <div class="tread big" id="hero" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main class="width">
+  <p id="notice" role="status"></p>
+  <section id="all-parts" hidden>
+    <h2>All parts</h2>
+    <p class="muted">Each block is a slice of the hours between services. They wear down as you ride.</p>
+    <ul id="parts"></ul>
+  </section>
+</main>
+
+<dialog id="upload" aria-labelledby="upload-title">
+  <form>
+    <h2 id="upload-title">Upload rides</h2>
+    <label>CSV file <input type="file" name="file" accept=".csv,text/csv" required></label>
+    <p class="muted">It needs these columns: ride_id, bike, date, minutes. Uploading the same file twice is fine.</p>
+    <div class="problem" role="alert" hidden></div>
+    <div class="buttons"><button type="button" class="plain" data-close>Cancel</button><button class="dark">Upload</button></div>
+  </form>
+</dialog>
+
+<dialog id="part" aria-labelledby="part-title">
+  <form>
+    <h2 id="part-title">Add a part</h2>
+    <label>Bike <input name="bike" list="bikes" maxlength="80" required autocomplete="off"></label>
+    <datalist id="bikes"></datalist>
+    <p class="muted">Type a new name to add another bike.</p>
+    <label>Part <input name="name" maxlength="80" required autocomplete="off"></label>
+    <div class="pair">
+      <label>Installed on <input type="date" name="installed_on" required></label>
+      <label>Hours between services <input type="number" name="service_hours" min="1" max="10000" required></label>
+    </div>
+    <div class="problem" role="alert" hidden></div>
+    <div class="buttons"><button type="button" class="plain" data-close>Cancel</button><button class="dark">Add part</button></div>
+  </form>
+</dialog>
+
+<dialog id="service" aria-labelledby="service-title">
+  <form>
+    <h2 id="service-title">Mark serviced</h2>
+    <label>Serviced on <input type="date" name="serviced_on" required></label>
+    <p class="muted">Hours start again from the next day.</p>
+    <div class="problem" role="alert" hidden></div>
+    <div class="buttons"><button type="button" class="plain" data-close>Cancel</button><button class="dark">Mark serviced</button></div>
+  </form>
+</dialog>
+</body>
+</html>
